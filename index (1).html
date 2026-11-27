@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sachin | Presentation Designer, Document Formatting, Basic Web Developer</title>
+<meta name="description" content="Sachin is an aspiring IT professional offering PowerPoint design, Word document formatting and simple websites.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ============ COLORS & FONTS (edit here to restyle the whole site) ============ */
+:root{
+  --bg:#03060f;          /* near-black navy */
+  --navy:#081230;        /* dark navy */
+  --navy-2:#0c1a40;
+  --blue:#2f7bff;        /* electric blue */
+  --cyan:#35d4ff;        /* glow accent */
+  --text:#e8eefc;
+  --muted:#93a0bf;
+  --line:rgba(120,160,255,.16);
+  --head:'Sora','Segoe UI',system-ui,sans-serif;
+  --body:'DM Sans','Segoe UI',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--text);font-family:var(--body);line-height:1.65;overflow-x:hidden;
+  background-image:radial-gradient(900px 500px at 85% -5%,rgba(47,123,255,.22),transparent 60%),radial-gradient(700px 500px at -10% 40%,rgba(53,212,255,.08),transparent 60%);}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--head);line-height:1.15;letter-spacing:-.02em}
+.wrap{width:min(1120px,92%);margin-inline:auto}
+section{padding:96px 0}
+.sec-head{max-width:640px;margin-bottom:48px}
+.sec-head h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:12px}
+.sec-head p{color:var(--muted)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+
+/* ============ NAVIGATION ============ */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:.3s}
+header.scrolled{background:rgba(3,6,15,.8);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:var(--head);font-weight:800;font-size:1.25rem}
+.logo span{color:var(--blue)}
+.links{display:flex;gap:30px;list-style:none;align-items:center}
+.links a{color:var(--muted);font-size:.95rem;transition:.2s}
+.links a:hover,.links a.active{color:#fff}
+.menu-btn{display:none;background:none;border:1px solid var(--line);color:#fff;width:42px;height:42px;border-radius:10px;font-size:1.2rem;cursor:pointer}
+
+/* ============ BUTTONS ============ */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:12px;font-weight:600;font-size:.98rem;border:1px solid transparent;cursor:pointer;transition:.25s;font-family:var(--body)}
+.btn-primary{background:linear-gradient(135deg,var(--blue),#1b57d6);color:#fff;box-shadow:0 8px 30px rgba(47,123,255,.4)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(47,123,255,.6)}
+.btn-ghost{border-color:var(--line);color:var(--text);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{border-color:var(--blue);background:rgba(47,123,255,.1);transform:translateY(-3px)}
+
+/* ============ HERO ============ */
+.hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 70px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
+.hello{display:inline-flex;align-items:center;gap:10px;font-size:.92rem;color:var(--cyan);border:1px solid var(--line);padding:7px 16px;border-radius:99px;background:rgba(47,123,255,.08);margin-bottom:24px}
+.hello i{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.hero h1{font-size:clamp(2.8rem,7vw,5.2rem);font-weight:800;margin-bottom:18px}
+.grad{background:linear-gradient(100deg,#fff 10%,var(--cyan) 55%,var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.headline{font-family:var(--head);font-size:clamp(1rem,2vw,1.2rem);color:#c9d6f5;margin-bottom:20px;font-weight:500}
+.hero p.desc{color:var(--muted);max-width:520px;margin-bottom:34px;font-size:1.05rem}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+/* animated visual: floating slide, document and code cards */
+.stage{position:relative;height:460px;perspective:1000px}
+.ring{position:absolute;inset:8% 8%;border-radius:50%;border:1px dashed rgba(53,212,255,.3);animation:spin 40s linear infinite}
+.ring::after{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;border-radius:50%;background:var(--cyan);box-shadow:0 0 20px var(--cyan)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.glow{position:absolute;inset:25%;background:radial-gradient(circle,rgba(47,123,255,.55),transparent 70%);filter:blur(30px)}
+.card3d{position:absolute;border-radius:16px;border:1px solid var(--line);background:linear-gradient(160deg,rgba(18,34,80,.9),rgba(6,12,32,.95));box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 40px rgba(47,123,255,.18);padding:16px;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-16px)}}
+.c-slide{width:62%;height:44%;top:6%;left:0;animation-delay:0s}
+.c-doc{width:44%;height:52%;bottom:2%;left:10%;animation-delay:-2s}
+.c-code{width:56%;height:46%;top:30%;right:0;animation-delay:-4s}
+.dots{display:flex;gap:5px;margin-bottom:12px}
+.dots b{width:8px;height:8px;border-radius:50%;background:#2a3b6e}
+.dots b:first-child{background:var(--blue)}
+.bar{height:8px;border-radius:5px;background:rgba(147,160,191,.25);margin-bottom:8px}
+.bar.b{background:linear-gradient(90deg,var(--blue),var(--cyan));width:60%;height:12px;margin-bottom:12px}
+.chart{display:flex;align-items:flex-end;gap:6px;height:38%;margin-top:10px}
+.chart i{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(var(--cyan),var(--blue));animation:grow 3s ease-in-out infinite alternate}
+.chart i:nth-child(1){height:40%}.chart i:nth-child(2){height:70%;animation-delay:.3s}.chart i:nth-child(3){height:55%;animation-delay:.6s}.chart i:nth-child(4){height:90%;animation-delay:.9s}
+@keyframes grow{to{transform:scaleY(.6);transform-origin:bottom}}
+.code{font-family:ui-monospace,Consolas,monospace;font-size:.78rem;color:#9bb4ff;line-height:1.8;white-space:nowrap;overflow:hidden}
+.code em{color:var(--cyan);font-style:normal}.code u{text-decoration:none;color:#fff}
+.cursor{display:inline-block;width:7px;height:13px;background:var(--cyan);vertical-align:middle;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* ============ ABOUT ============ */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.about-text p{color:var(--muted);margin-bottom:16px;font-size:1.05rem}
+.about-text p strong{color:var(--text);font-weight:600}
+.facts{display:grid;gap:14px}
+.fact{padding:22px 24px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,rgba(47,123,255,.1),rgba(255,255,255,.015));transition:.3s}
+.fact:hover{border-color:var(--blue);transform:translateX(8px)}
+.fact h3{font-size:1.05rem;margin-bottom:4px}
+.fact p{color:var(--muted);font-size:.95rem}
+
+/* ============ SERVICES ============ */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.service{position:relative;padding:34px 28px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(170deg,var(--navy-2),rgba(8,18,48,.4));overflow:hidden;transition:.35s}
+.service::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(47,123,255,.22),transparent 45%);opacity:0;transition:.3s}
+.service:hover{transform:translateY(-10px);border-color:rgba(47,123,255,.6);box-shadow:0 24px 60px rgba(47,123,255,.2)}
+.service:hover::before{opacity:1}
+.service>*{position:relative}
+.icon{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;margin-bottom:22px;background:linear-gradient(135deg,var(--blue),var(--cyan));box-shadow:0 8px 24px rgba(47,123,255,.45);transition:.35s}
+.service:hover .icon{transform:rotate(-8deg) scale(1.1)}
+.icon svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.service h3{font-size:1.25rem;margin-bottom:10px}
+.service p{color:var(--muted);font-size:.97rem;margin-bottom:16px}
+.service ul{list-style:none;color:#b7c3e2;font-size:.92rem}
+.service li{padding-left:20px;position:relative;margin-bottom:6px}
+.service li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:2px;background:var(--cyan)}
+
+/* ============ PORTFOLIO ============ */
+.work{border-radius:20px;border:1px solid var(--line);background:var(--navy);overflow:hidden;transition:.35s;display:flex;flex-direction:column}
+.work:hover{transform:translateY(-8px);border-color:rgba(53,212,255,.5);box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 40px rgba(47,123,255,.2)}
+.thumb{height:210px;position:relative;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,#0a1a45,#050b20)}
+.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,var(--navy))}
+.tag{position:absolute;top:14px;left:14px;z-index:2;font-size:.78rem;font-weight:600;padding:5px 12px;border-radius:99px;background:rgba(3,6,15,.75);border:1px solid var(--cyan);color:var(--cyan)}
+.mini{width:62%;aspect-ratio:16/10;border-radius:10px;background:#0f2257;border:1px solid var(--line);padding:12px;transition:.5s;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.work:hover .mini{transform:scale(1.08) rotate(-2deg)}
+.mini.page{width:38%;aspect-ratio:3/4}
+.mini .hbar{height:9px;width:55%;border-radius:4px;background:linear-gradient(90deg,var(--blue),var(--cyan));margin-bottom:10px}
+.mini .l{height:5px;border-radius:3px;background:rgba(147,160,191,.3);margin-bottom:6px}
+.mini .blk{display:flex;gap:6px;margin-top:10px}.mini .blk i{flex:1;height:30px;border-radius:5px;background:rgba(47,123,255,.35)}
+.mini .btn-m{width:40%;height:10px;border-radius:5px;background:var(--blue);margin-top:10px}
+.work-body{padding:24px;display:flex;flex-direction:column;flex:1}
+.work-body h3{font-size:1.15rem;margin-bottom:8px}
+.work-body p{color:var(--muted);font-size:.95rem;margin-bottom:16px;flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:.8rem;padding:4px 12px;border-radius:8px;background:rgba(47,123,255,.12);color:#a9c3ff}
+.note{margin-top:26px;color:var(--muted);font-size:.92rem;text-align:center}
+
+/* ============ SKILLS ============ */
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.skill{padding:22px 26px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.02);transition:.3s}
+.skill:hover{border-color:var(--blue);background:rgba(47,123,255,.07)}
+.skill-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.skill-top h3{font-size:1.02rem}
+.skill-top span{font-size:.85rem;color:var(--cyan)}
+.track{height:8px;border-radius:6px;background:rgba(147,160,191,.15);overflow:hidden}
+.fill{height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--blue),var(--cyan));box-shadow:0 0 14px rgba(53,212,255,.6);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+
+/* ============ WHY ============ */
+.why{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.why div{padding:26px 18px;text-align:center;border-radius:18px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(47,123,255,.1),transparent);transition:.3s}
+.why div:hover{transform:translateY(-8px);border-color:var(--cyan);box-shadow:0 14px 40px rgba(53,212,255,.15)}
+.why svg{width:34px;height:34px;stroke:var(--cyan);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
+.why h3{font-size:.98rem;margin-bottom:6px}
+.why p{font-size:.85rem;color:var(--muted)}
+
+/* ============ CONTACT ============ */
+.contact-box{position:relative;padding:60px 40px;border-radius:28px;border:1px solid rgba(47,123,255,.4);text-align:center;overflow:hidden;background:linear-gradient(145deg,#0b1d50,#050b22)}
+.contact-box::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(47,123,255,.45),transparent 65%);top:-220px;left:50%;transform:translateX(-50%);animation:pulse 5s infinite}
+.contact-box>*{position:relative}
+.contact-box h2{font-size:clamp(1.9rem,4vw,2.8rem);margin-bottom:12px}
+.contact-box>p{color:var(--muted);max-width:520px;margin:0 auto 34px}
+.contact-links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:30px}
+.contact-links a.item{display:flex;flex-direction:column;align-items:flex-start;padding:16px 26px;border-radius:14px;border:1px solid var(--line);background:rgba(3,6,15,.5);transition:.3s;text-align:left;min-width:250px}
+.contact-links a.item:hover{border-color:var(--cyan);transform:translateY(-4px)}
+.contact-links small{color:var(--muted);font-size:.8rem}
+.contact-links b{font-weight:600;word-break:break-all}
+
+/* ============ FOOTER ============ */
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:.9rem}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+/* ============ SCROLL REVEAL (one gentle fade on entering view) ============ */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.reveal.show{opacity:1;transform:none}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:980px){
+  .hero-grid,.about-grid{grid-template-columns:1fr}
+  .stage{height:380px;max-width:520px;margin:20px auto 0;width:100%}
+  .cards{grid-template-columns:1fr 1fr}
+  .why{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:720px){
+  section{padding:70px 0}
+  .menu-btn{display:block}
+  .links{position:fixed;top:68px;left:0;right:0;flex-direction:column;gap:0;background:rgba(3,6,15,.97);border-bottom:1px solid var(--line);max-height:0;overflow:hidden;transition:max-height .35s}
+  .links.open{max-height:420px}
+  .links li{width:100%;text-align:center}
+  .links a{display:block;padding:16px}
+  .cards,.skills{grid-template-columns:1fr}
+  .why{grid-template-columns:1fr 1fr}
+  .contact-box{padding:44px 20px}
+  .foot{justify-content:center;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}.reveal{opacity:1;transform:none}.fill{width:var(--w)!important}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ============ NAVIGATION ============ -->
+<header id="top">
+  <div class="wrap nav">
+    <a href="#home" class="logo">Sachin<span>.</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+    <ul class="links" id="links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#why">Why me</a></li>
+      <li><a href="#contact" class="btn btn-primary" style="padding:9px 20px;color:#fff">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ 1. HERO ============ -->
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="hello"><i></i> Available for small freelance projects</div>
+      <h1>Hi, I’m <span class="grad">Sachin</span></h1>
+      <p class="headline">Presentation Designer | Document Formatting | Basic Web Developer</p>
+      <p class="desc">I turn messy slides, plain documents and rough ideas into clean, professional work. I’m an aspiring IT professional who cares about neat layouts, clear communication and delivering what I promise.</p>
+      <div class="cta">
+        <a href="#portfolio" class="btn btn-primary">View My Work</a>
+        <a href="#contact" class="btn btn-ghost">Contact Me</a>
+      </div>
+    </div>
+
+    <!-- Animated visual: a slide, a document and some code floating together -->
+    <div class="stage" aria-hidden="true">
+      <div class="glow"></div>
+      <div class="ring"></div>
+      <div class="card3d c-slide">
+        <div class="dots"><b></b><b></b><b></b></div>
+        <div class="bar b"></div><div class="bar" style="width:85%"></div>
+        <div class="chart"><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="card3d c-doc">
+        <div class="bar b" style="width:70%"></div>
+        <div class="bar"></div><div class="bar"></div><div class="bar" style="width:80%"></div><div class="bar"></div><div class="bar" style="width:55%"></div>
+      </div>
+      <div class="card3d c-code">
+        <div class="dots"><b></b><b></b><b></b></div>
+        <div class="code">
+          &lt;<em>section</em> class=<u>"hero"</u>&gt;<br>
+          &nbsp;&nbsp;&lt;<em>h1</em>&gt;Clean design&lt;/<em>h1</em>&gt;<br>
+          &nbsp;&nbsp;&lt;<em>p</em>&gt;Built with care<span class="cursor"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. ABOUT ============ -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-text reveal">
+      <div class="sec-head" style="margin-bottom:24px"><h2>A beginner with a careful eye</h2></div>
+      <p>I’m Sachin, an <strong>aspiring IT professional</strong> who creates clean presentations, well-formatted documents and simple websites.</p>
+      <p>I’m early in my freelance journey, so I keep my services focused on what I do well: tidy layouts, consistent formatting and clear visual structure. I’m always learning, and I’ll tell you honestly whether a project fits my skills.</p>
+      <p>If you need slides that look polished, a document that reads cleanly, or a simple landing page, I’d be glad to help.</p>
+    </div>
+    <div class="facts">
+      <div class="fact reveal"><h3>Focused on the basics, done well</h3><p>Presentations, Word documents and simple HTML/CSS pages.</p></div>
+      <div class="fact reveal"><h3>Honest about my level</h3><p>I’m a beginner, so I take on projects I can deliver with quality.</p></div>
+      <div class="fact reveal"><h3>Always learning</h3><p>Improving my design and web skills with every project.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. SERVICES ============ -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>What I can help you with</h2>
+      <p>Three focused services, each designed to make your work look clear and professional.</p>
+    </div>
+    <div class="cards">
+      <article class="service reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 12l3-3 3 2 4-4"/></svg></div>
+        <h3>PowerPoint Design</h3>
+        <p>Clean, consistent slides that present your ideas clearly, whether starting fresh or improving an existing deck.</p>
+        <ul><li>New presentation design</li><li>Redesign of existing slides</li><li>Consistent fonts, colors and layout</li></ul>
+      </article>
+      <article class="service reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div>
+        <h3>Word Document Formatting</h3>
+        <p>Reports, assignments and business documents with tidy headings, spacing, tables and page layout.</p>
+        <ul><li>Reports and project documents</li><li>Headings, styles and contents pages</li><li>Clean, professional layouts</li></ul>
+      </article>
+      <article class="service reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg></div>
+        <h3>Basic Website Development</h3>
+        <p>Simple, responsive landing pages built with HTML and CSS for small businesses and personal use.</p>
+        <ul><li>Basic HTML and CSS websites</li><li>Simple responsive landing pages</li><li>Mobile-friendly layouts</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. PORTFOLIO ============ -->
+<section id="portfolio">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Sample projects</h2>
+      <p>These are practice projects I created to show my style. They are not real client work.</p>
+    </div>
+    <div class="cards">
+      <article class="work reveal">
+        <div class="thumb"><span class="tag">Sample work</span>
+          <div class="mini"><div class="hbar"></div><div class="l" style="width:80%"></div><div class="l" style="width:60%"></div><div class="blk"><i></i><i></i><i></i></div></div>
+        </div>
+        <div class="work-body">
+          <h3>Smart Technology in Education</h3>
+          <p>A PowerPoint presentation about how digital tools can support learning, with a clean layout, simple icons and easy-to-read slides.</p>
+          <div class="chips"><span>PowerPoint</span><span>Slide design</span></div>
+        </div>
+      </article>
+      <article class="work reveal">
+        <div class="thumb"><span class="tag">Sample work</span>
+          <div class="mini page"><div class="hbar" style="width:70%"></div><div class="l"></div><div class="l"></div><div class="l" style="width:70%"></div><div class="l"></div><div class="l" style="width:85%"></div><div class="l"></div></div>
+        </div>
+        <div class="work-body">
+          <h3>Professional Project Report</h3>
+          <p>A formatted Word report with a title page, heading styles, consistent spacing and a clear structure for easy reading.</p>
+          <div class="chips"><span>Microsoft Word</span><span>Formatting</span></div>
+        </div>
+      </article>
+      <article class="work reveal">
+        <div class="thumb"><span class="tag">Sample work</span>
+          <div class="mini"><div class="hbar" style="width:70%"></div><div class="l" style="width:90%"></div><div class="btn-m"></div><div class="blk"><i></i><i></i></div></div>
+        </div>
+        <div class="work-body">
+          <h3>Small Business Landing Page</h3>
+          <p>A simple, mobile-friendly landing page for a made-up local business, built with HTML and CSS.</p>
+          <div class="chips"><span>HTML</span><span>CSS</span><span>Responsive</span></div>
+        </div>
+      </article>
+    </div>
+    <p class="note">Want something similar? Send me a message and I’ll tell you how I can help.</p>
+  </div>
+</section>
+
+<!-- ============ 5. SKILLS ============ -->
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>My skills</h2>
+      <p>An honest look at where I am today. I’m improving every week. (Edit the percentages and labels in the HTML below.)</p>
+    </div>
+    <div class="skills">
+      <!-- To change a skill: edit data-level (0-100) and the label text -->
+      <div class="skill reveal"><div class="skill-top"><h3>HTML</h3><span>Beginner</span></div><div class="track"><div class="fill" data-level="55"></div></div></div>
+      <div class="skill reveal"><div class="skill-top"><h3>Basic CSS</h3><span>Beginner</span></div><div class="track"><div class="fill" data-level="50"></div></div></div>
+      <div class="skill reveal"><div class="skill-top"><h3>PowerPoint</h3><span>Comfortable</span></div><div class="track"><div class="fill" data-level="75"></div></div></div>
+      <div class="skill reveal"><div class="skill-top"><h3>Microsoft Word</h3><span>Comfortable</span></div><div class="track"><div class="fill" data-level="75"></div></div></div>
+      <div class="skill reveal"><div class="skill-top"><h3>Document Formatting</h3><span>Good</span></div><div class="track"><div class="fill" data-level="70"></div></div></div>
+      <div class="skill reveal"><div class="skill-top"><h3>Presentation Design</h3><span>Good</span></div><div class="track"><div class="fill" data-level="70"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. WHY WORK WITH ME ============ -->
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Why work with me</h2>
+      <p>I’m new, but I take every project seriously.</p>
+    </div>
+    <div class="why">
+      <div class="reveal"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><h3>Attention to detail</h3><p>I check alignment, spacing and spelling before I deliver.</p></div>
+      <div class="reveal"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12z"/></svg><h3>Clear communication</h3><p>I ask the right questions and keep you updated.</p></div>
+      <div class="reveal"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><h3>Professional formatting</h3><p>Consistent, clean layouts that look polished.</p></div>
+      <div class="reveal"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>On-time delivery</h3><p>I agree on a deadline and work to meet it.</p></div>
+      <div class="reveal"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg><h3>Continuous learning</h3><p>I keep improving my skills with every project.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. CONTACT ============ -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box reveal">
+      <h2>Let’s work together</h2>
+      <p>Tell me about your presentation, document or website. I’ll reply with how I can help.</p>
+      <div class="contact-links">
+        <a class="item" id="emailLink" href="#"><small>Email</small><b id="emailText"></b></a>
+        <a class="item" id="fiverrLink" href="#" target="_blank" rel="noopener"><small>Fiverr profile</small><b id="fiverrText"></b></a>
+      </div>
+      <a class="btn btn-primary" id="contactBtn" href="#">Send me a message</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ 8. FOOTER ============ -->
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="year"></span> Sachin. All rights reserved.</span>
+    <span>Presentation Designer | Document Formatting | Basic Web Developer</span>
+  </div>
+</footer>
+
+<script>
+/* ============ EDIT YOUR CONTACT DETAILS HERE ============ */
+const MY_EMAIL = "your-email@example.com";                 // replace with your real email
+const MY_FIVERR = "https://www.fiverr.com/your-username";   // replace with your Fiverr profile link
+/* ========================================================= */
+
+// Fill in contact links
+const mail = "mailto:" + MY_EMAIL + "?subject=Project%20enquiry";
+document.getElementById("emailLink").href = mail;
+document.getElementById("contactBtn").href = mail;
+document.getElementById("emailText").textContent = MY_EMAIL;
+document.getElementById("fiverrLink").href = MY_FIVERR;
+document.getElementById("fiverrText").textContent = MY_FIVERR.replace("https://", "");
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// Sticky header style + highlight current section in menu
+const header = document.querySelector("header");
+const navLinks = document.querySelectorAll(".links a[href^='#']");
+const sections = [...document.querySelectorAll("main section")];
+function onScroll(){
+  header.classList.toggle("scrolled", scrollY > 30);
+  let current = "";
+  sections.forEach(s => { if (scrollY >= s.offsetTop - 140) current = s.id; });
+  navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + current));
+}
+addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+// Mobile menu
+const menuBtn = document.getElementById("menuBtn"), links = document.getElementById("links");
+menuBtn.addEventListener("click", () => {
+  const open = links.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", open);
+  menuBtn.textContent = open ? "✕" : "☰";
+});
+links.addEventListener("click", e => {
+  if (e.target.closest("a")) { links.classList.remove("open"); menuBtn.textContent = "☰"; menuBtn.setAttribute("aria-expanded", false); }
+});
+
+// Reveal on scroll + animate skill bars when visible
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add("show");
+    const bar = en.target.querySelector(".fill");
+    if (bar) bar.style.width = bar.dataset.level + "%";
+    io.unobserve(en.target);
+  });
+}, {threshold:.15});
+document.querySelectorAll(".reveal").forEach((el, i) => {
+  el.style.transitionDelay = (i % 3) * 90 + "ms";
+  io.observe(el);
+});
+document.querySelectorAll(".fill").forEach(f => f.style.setProperty("--w", f.dataset.level + "%"));
+
+// Glow that follows the mouse on service cards
+document.querySelectorAll(".service").forEach(card => {
+  card.addEventListener("mousemove", e => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    card.style.setProperty("--my", (e.clientY - r.top) + "px");
+  });
+});
+</script>
+</body>
+</html>
